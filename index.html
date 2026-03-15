@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Neon Inventory | Dashboard</title>
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/toast.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="container">
+
+        <header>
+            <h1>NEON<span class="accent">STOCK</span></h1>
+
+
+        </header>
+
+
+        <!-- Stats -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <p class="stat-label">Total Items</p>
+                <h2 id="totalItems">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Inventory Value</p>
+                <h2 id="totalValue">$0.00</h2>
+            </div>
+
+        </section>
+
+
+
+        <!-- Dashboard -->
+
+        <main class="dashboard-grid">
+
+            <!-- Form -->
+
+            <section class="form-section">
+
+                <div class="card">
+
+                    <h3>Add Product</h3>
+
+                    <form id="productForm">
+
+                        <div class="input-group">
+                            <label>Product Name</label>
+                            <input type="text" id="name" required placeholder="Cyber Deck">
+                        </div>
+
+                        <div class="input-row">
+
+                            <div class="input-group">
+                                <label>Price</label>
+                                <input type="number" id="price" step="0.01" required placeholder="$0.00">
+                            </div>
+
+                            <div class="input-group">
+                                <label>Quantity</label>
+                                <input type="number" id="quantity" required placeholder="1">
+                            </div>
+
+                        </div>
+
+                        <button type="submit" id="submitBtn">Create Product</button>
+
+                        <button type="button" id="cancelBtn" class="cancel-btn">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Product List -->
+
+            <section class="list-section">
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Inventory List</h3>
+                        <span class="badge">Max 10 Items</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search products...">
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/index.js"></script>
+
+</body>
+
+</html>

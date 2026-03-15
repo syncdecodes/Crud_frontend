@@ -1,0 +1,84 @@
+#toast-container {
+    position: fixed;
+    bottom: 0;
+    /* Sits exactly at the bottom */
+    left: 0;
+    width: 100vw;
+    /* Full screen width */
+    z-index: 10000;
+    display: flex;
+    flex-direction: column-reverse;
+    /* Newest toast stays at the bottom */
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    width: 100%;
+    padding: 20px 40px;
+
+    /* Premium Glassmorphism */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+    /* Subtle glass border */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    box-sizing: border-box;
+
+    /* Text Styling */
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+
+    /* Animation */
+    animation: slideUpFull 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+.toast.success {
+    border-top: 4px solid #00c853;
+}
+
+.toast.error {
+    border-top: 4px solid #ff3333;
+}
+
+@keyframes slideUpFull {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide DOWN to hide */
+.toast.hide {
+    animation: slideDownFull 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+@keyframes slideDownFull {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+@media (max-width:480px) {
+    .toast {
+        width: 100%;
+        padding: 18px 20px;
+        font-size: 0.8rem;
+    }
+}
