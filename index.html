@@ -20,6 +20,43 @@
 
     <div class="container">
 
+
+
+
+
+
+        <div id="service-alert" class="maintenance-container">
+            <div class="maintenance-card">
+                <div class="maintenance-icon">⚠️</div>
+                <div class="badge error-badge">System Offline</div>
+                <h1>Service Interruption</h1>
+                <p class="maintenance-message">
+                    The NEON STOCK project is currently <strong>out of service</strong> due to critical data management
+                    errors.
+                    To prevent data corruption, all create, edit, and delete functions have been suspended.
+                </p>
+
+                <div class="status-box">
+                    <div class="status-item">
+                        <span class="status-label">Project:</span>
+                        <span class="status-value">Neon Stock</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Issue:</span>
+                        <span class="status-value">Data sync conflict</span>
+                    </div>
+                </div>
+
+                <button onclick="window.location.reload()" class="retry-btn">Check for Resolution</button>
+            </div>
+        </div>
+
+
+
+
+
+
+
         <header>
             <h1>NEON<span class="accent">STOCK</span></h1>
 
@@ -78,9 +115,9 @@
 
                         </div>
 
-                        <button type="submit" id="submitBtn">Create Product</button>
+                        <button type="submit" id="submitBtn" disabled="true">Create Product</button>
 
-                        <button type="button" id="cancelBtn" class="cancel-btn">
+                        <button type="button" id="cancelBtn" class="cancel-btn" hidden="true">
                             Cancel
                         </button>
 
